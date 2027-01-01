@@ -23,7 +23,8 @@
   const mu = $('#muestra'), cabezal = $('.cabezal'), hero = $('.hero'), escena = $('.escena');
   let va = 0; const sigue = () => { cancelAnimationFrame(va); cabezal.style.setProperty('--t', (mu.currentTime / (mu.duration || 6.4)).toFixed(4)); if (!mu.paused) va = requestAnimationFrame(sigue); };
   mu.onplay = sigue; mu.onseeked = sigue;
-  new IntersectionObserver(([e]) => { escena.classList.toggle('lejos', !e.isIntersecting); if (quieto) return; e.isIntersecting ? mu.play().catch(() => {}) : mu.pause(); }).observe(escena);
+  const cerca = new IntersectionObserver(l => l.forEach(e => e.target.classList.toggle('lejos', !e.isIntersecting)), { rootMargin: '12% 0px' }); for (const e of $$('.escena,.mesa,.lamina,.movil,.capas3d,.tumba')) cerca.observe(e);
+  new IntersectionObserver(([e]) => { if (quieto) return; e.isIntersecting ? mu.play().catch(() => {}) : mu.pause(); }).observe(escena);
   // Profundidad: cada valor persigue a su destino y el bucle se para al llegar
   const barra = $('.barra'), armado = $('.armado'), marco = $('.marco'), movil = $('.movil'), capas = $('.capas3d'), tumba = $('.tumba');
   const V = {}; let px = 0, py = 0, corre = 0, antes = 0;
