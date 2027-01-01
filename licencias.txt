@@ -1,0 +1,13 @@
+Cutframe y Cutlayer incluyen estos componentes de terceros, sin modificar salvo donde se indica:
+
+MI-GAN (Picsart AI Research) — borrar elementos ........ MIT
+MODNet (Zhanghan Ke y otros) — quitar fondo ............ Apache 2.0
+SlimSAM (Zigeng Chen y otros) — rotoscopia ............. Apache 2.0
+DeepFilterNet 3 (Hendrik Schröter) — quitar ruido ...... MIT o Apache 2.0
+ONNX Runtime Web (Microsoft) — motor de IA ............. MIT
+Mediabunny (Vanilagy) — leer y crear vídeo ............. MPL 2.0
+lottie-web (Airbnb) — animaciones Lottie ............... MIT
+Node.js (OpenJS Foundation) — motor\node.exe ........... MIT
+
+Los modelos de IA están convertidos al formato ONNX.
+Textos: https://opensource.org/license/mit · https://www.apache.org/licenses/LICENSE-2.0 · https://www.mozilla.org/MPL/2.0/
